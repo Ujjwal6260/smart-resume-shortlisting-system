@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Resume Shortlisting System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Smart Resume Shortlisting System</h1>
+
+        <form method="POST">
+            <div class="input-group">
+                <label>Resume</label>
+                <textarea name="resume" placeholder="Paste Resume Here..." required></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Job Description</label>
+                <textarea name="job_desc" placeholder="Paste Job Description Here..." required></textarea>
+            </div>
+
+            <button type="submit">Analyze Resume</button>
+        </form>
+
+        {% if score %}
+        <div class="result">
+            <h2>Match Score: {{ score }}%</h2>
+            <h3>Result: {{ result }}</h3>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
